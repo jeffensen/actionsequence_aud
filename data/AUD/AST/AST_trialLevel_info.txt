@@ -1,0 +1,71 @@
+Meta Data for AST_trialLevel CSV file
+---------------------------------------
+
+- CSV file is merged datafile from multiple logfiles of the Action Sequence Task (Frölich et al., 2023).
+- all counter/indicator variables are zero-coded.
+
+----------------
+experiment info
+----------------
+
+- the version of the task corresponds to the one from (Frölich et al., 2024, preprint, submission in progress)
+- there are two task modifications in this version
+	0. improved the instruction to be much more intuitive (data from the instruction part on day 0 is NOT included in the merged file)
+	1. increased RT Limit from 600ms to 700ms (as with all other task versions: RT limit is temporarily increased by 200ms for the following trial after an error trial no matter what type of error)
+	2. decreased number of blocks on day 2 (zero-coded: day 1) from 4 to 3
+- 2 days per subject: day 0 (3 blocks), day 1 (3 blocks) -> duration: approx. 1 hour per day
+- 1 block consists of 2 sub-blocks: 1 random block, 1 sequential block 
+- 1 sub-block consists of 480 trials (as of new AST version, different for FroelichEtAl2022 dataset!! first block of main logfile contains 20 training trials!->just start readout after "Instruction_end 1")
+	day 0:  6 sub-blocks, 2880 trials
+	day 1:  6 sub-blocks, 2880 trials
+	all:   12 sub-blocks, 5660 trials
+- there are 4 counterbalancing groups to in a 2x2 design to balance two factors: 
+	1. handedness: stimuli positions and high-reward positions are mirrored for last 2 groups  
+		high reward positions per group:
+		group 0: [0,3]  # top-left, bottom-right
+                group 1: [0,3]  # top-left, bottom-right
+                group 2: [1,2]  # top-right, bottom-left
+                group 3: [1,2]  # top-right, bottom-left
+	2. order effects: order of random and sequential block is switched for every second group
+		random block indicator per group and day:
+		group 0: [[1,0,1,0,1,0],[0,1,0,1,0,1]]
+                group 1: [[0,1,0,1,0,1],[1,0,1,0,1,0]]
+                group 2: [[1,0,1,0,1,0],[0,1,0,1,0,1]]
+                group 3: [[0,1,0,1,0,1],[1,0,1,0,1,0]]
+
+
+------------
+column info
+------------
+id                 # 5 digit ID of individual participants, can contain preceeding zeros -> import as string/object
+group              # counterbalancing condition (see above)
+days               # day number (0 for day1, 1 for day2)
+blocks             # block number (starts again from 0 at day2)
+trials             # trial number (starts again from 0 at day2)
+isRandomBlocks     # True if random block
+isDualTargets      # True if dual target trial
+isChoiceTs         # True if choice dual target trial (vs. neutral)
+isNhpTs            # True if neutral trial with high reward probabilities
+isIncongruents     # True if incongruent sequential dual target trial
+resps              # responses (0=S-key for top-left, 1=K-key for top-right, 2=X-key for bottom-left, 3=M-key for bottom-right)
+rts                # reaction times in milliseconds
+respCorrects       # True if valid response (correct key and intime)
+respOptimals       # True if response was high reward probability choice
+rewardeds          # True if rewarded
+punisheds          # True if punished
+timeouts           # True if timeout (error type1)
+wrongKeys          # True if wrong keypress (error type2)
+doubleKeys         # True if second keypress was recorded (error type3)
+target1s           # pos of second target stimulus (0=top-left, 1=top-right, 2=bottom-left, 3=bottom-right)
+target2s           # pos of second target stimulus (0=top-left, 1=top-right, 2=bottom-left, 3=bottom-right, -999 = no second target)
+blockConditions    # True for switched Block order condition from counterbalancing
+rewardConditions   # True for mirrored high reward positions from counterbalancing
+tokens             # token (identifier for online experiments, empty if experiment was run onsite)
+q_ids              # seperate participant id list for follow-up question at the end of the task for later merge with response data (can be ignored)
+q1                 # Hatten Sie während des Experiments den Eindruck es wäre zeitweilig einfacher?
+q2                 # Während des Experimentes wurde eine Sequenz bestehend aus zwölf Tastendrücken häufig wiederholt. Ist Ihnen das aufgefallen?
+q3                 # Rateversuch Sequenz mit Tasten s,k,m,x
+q3_max_match       # Länge des längsten substring Match von Rateversuch mit Sequenz
+q4                 # Rateversuch Sequenz 2 mit Starthilfe (s m x ...)   XXXXX (=> cannot be analyzed as I forgot to correct the Starthilfe for each group)
+q4_max_match       # Länge des längsten substring Match von Rateversuch mit Sequenz XXXXX (=> cannot be analyzed as I forgot to correct the Starthilfe for each group)
+true_seqs          # true sequence of subject
